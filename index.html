@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Екатерина Глозман — Мастер маникюра · Ижевск</title>
+<style>
+  :root {
+    --bg: #0a070f;
+    --surface: rgba(255,255,255,0.04);
+    --surface-hover: rgba(255,255,255,0.07);
+    --border: rgba(255,255,255,0.08);
+    --accent: #f9a8d4;
+    --accent2: #fbbf24;
+    --accent3: #c084fc;
+    --text: #faf5ff;
+    --muted: #9ca3af;
+    --radius: 24px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ── ANIMATED BACKGROUND ── */
+  .bg-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(110px); opacity: 0.16;
+    animation: drift 20s ease-in-out infinite alternate;
+  }
+  .orb-1 { width: 650px; height: 650px; background: #be185d; top: -220px; left: -180px; animation-duration: 24s; }
+  .orb-2 { width: 500px; height: 500px; background: #7e22ce; top: 35%; right: -120px; animation-duration: 19s; animation-delay: -9s; }
+  .orb-3 { width: 420px; height: 420px; background: #b45309; bottom: -80px; left: 25%; animation-duration: 27s; animation-delay: -5s; }
+  @keyframes drift {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(55px,35px) scale(1.1); }
+  }
+
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 16px 0;
+    background: rgba(10,7,15,0.75);
+    backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow 0.3s;
+  }
+  nav .inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo {
+    font-size: 17px; font-weight: 700; letter-spacing: -0.4px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 26px; border-radius: 100px;
+    font-size: 14px; font-weight: 600; text-decoration: none;
+    transition: all 0.25s; cursor: pointer; border: none;
+  }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #f472b6); color: #1a0a14; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 36px rgba(249,168,212,0.3); }
+  .btn-ghost { background: var(--surface); border: 1px solid var(--border); color: var(--text); backdrop-filter: blur(10px); }
+  .btn-ghost:hover { background: var(--surface-hover); transform: translateY(-2px); }
+
+  /* ── HERO ── */
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 110px 0 80px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(249,168,212,0.1); border: 1px solid rgba(249,168,212,0.25);
+    border-radius: 100px; padding: 6px 16px;
+    font-size: 13px; color: var(--accent); margin-bottom: 22px;
+  }
+  .hero-tag .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); flex-shrink: 0;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+
+  .hero-name {
+    font-size: clamp(44px, 7vw, 82px); font-weight: 900;
+    line-height: 1.02; letter-spacing: -2.5px; margin-bottom: 10px;
+  }
+  .hero-name span {
+    display: block;
+    background: linear-gradient(135deg, var(--accent) 0%, #f472b6 45%, var(--accent2) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-title { font-size: clamp(15px, 2vw, 20px); color: var(--muted); margin-bottom: 22px; }
+  .hero-bio { font-size: 16px; color: var(--muted); line-height: 1.75; margin-bottom: 34px; max-width: 480px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* ── PHOTO CARD ── */
+  .photo-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 28px; padding: 8px;
+    backdrop-filter: blur(20px);
+    max-width: 400px; margin: 0 auto;
+    position: relative;
+  }
+  .photo-card img {
+    width: 100%; border-radius: 22px; display: block;
+    object-fit: cover; aspect-ratio: 3/4;
+  }
+  .floating-badge {
+    position: absolute;
+    background: rgba(10,7,15,0.88);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 10px 14px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px;
+  }
+  .floating-badge.tr { top: 18px; right: 14px; }
+  .floating-badge.bl { bottom: 18px; left: 14px; }
+  .badge-icon { font-size: 20px; }
+
+  /* ── SECTIONS ── */
+  .section { padding: 88px 0; }
+  .section-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 3.5px; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
+  .section-title { font-size: clamp(26px, 4vw, 42px); font-weight: 900; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 44px; }
+  .section-title em { font-style: normal; color: var(--accent); }
+
+  /* ── ABOUT ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+  .glass-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 36px;
+    backdrop-filter: blur(16px);
+  }
+  .bio-text { font-size: 16px; color: var(--muted); line-height: 1.8; }
+  .bio-text + .bio-text { margin-top: 16px; }
+
+  .highlights { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+  .highlight-item {
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(249,168,212,0.05);
+    border: 1px solid rgba(249,168,212,0.12);
+    border-radius: 14px; padding: 14px 18px;
+  }
+  .hi-icon { font-size: 22px; flex-shrink: 0; }
+  .hi-text { font-size: 14px; color: var(--text); font-weight: 500; }
+  .hi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .timeline { list-style: none; display: flex; flex-direction: column; gap: 22px; }
+  .timeline li { display: flex; gap: 16px; align-items: flex-start; }
+  .tl-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 5px; }
+  .tl-year { font-size: 11px; color: var(--accent); font-weight: 700; white-space: nowrap; letter-spacing: 0.5px; }
+  .tl-text { font-size: 14px; color: var(--muted); line-height: 1.55; }
+
+  /* ── BENTO ── */
+  .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .bento-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px;
+    backdrop-filter: blur(16px);
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .bento-card::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(249,168,212,0.06));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .bento-card:hover { background: var(--surface-hover); transform: translateY(-4px); border-color: rgba(249,168,212,0.22); }
+  .bento-card:hover::after { opacity: 1; }
+  .bento-card.wide { grid-column: span 2; }
+
+  .card-icon {
+    width: 50px; height: 50px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 18px;
+  }
+  .icon-rose   { background: rgba(249,168,212,0.15); }
+  .icon-purple { background: rgba(192,132,252,0.15); }
+  .icon-amber  { background: rgba(251,191,36,0.15); }
+  .icon-teal   { background: rgba(94,234,212,0.15); }
+
+  .card-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .card-desc  { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .card-price {
+    display: inline-block; margin-top: 14px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    font-size: 22px; font-weight: 900; letter-spacing: -0.5px;
+  }
+
+  .includes-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .includes-list li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+  .includes-list li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+
+  /* ── CTA ── */
+  .cta-banner {
+    background: linear-gradient(135deg, rgba(190,24,93,0.18) 0%, rgba(126,34,206,0.14) 100%);
+    border: 1px solid rgba(249,168,212,0.18);
+    border-radius: var(--radius); padding: 60px;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: ''; position: absolute;
+    top: -60%; left: 50%; transform: translateX(-50%);
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(249,168,212,0.08), transparent 70%);
+  }
+  .cta-title { font-size: clamp(22px, 3.5vw, 38px); font-weight: 900; letter-spacing: -1.5px; margin-bottom: 14px; }
+  .cta-sub { font-size: 15px; color: var(--muted); margin-bottom: 30px; max-width: 440px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+
+  /* ── CONTACT ── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .contact-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px;
+    backdrop-filter: blur(16px);
+    text-decoration: none; color: var(--text);
+    display: flex; align-items: center; gap: 18px;
+    transition: all 0.25s;
+  }
+  .contact-card:hover { background: var(--surface-hover); transform: translateY(-3px); border-color: rgba(249,168,212,0.3); }
+  .contact-icon {
+    width: 54px; height: 54px; border-radius: 15px;
+    background: rgba(249,168,212,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .contact-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1.2px; }
+  .contact-value { font-size: 15px; font-weight: 600; }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 28px 0;
+    text-align: center; color: var(--muted); font-size: 13px;
+    position: relative; z-index: 1;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 768px) {
+    .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .bento { grid-template-columns: 1fr; }
+    .bento-card.wide { grid-column: 1; }
+    .nav-links { display: none; }
+    .cta-banner { padding: 36px 20px; }
+    .photo-card { max-width: 320px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-canvas">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<nav>
+  <div class="inner">
+    <div class="nav-logo">Катя Глозман</div>
+    <ul class="nav-links">
+      <li><a href="#about">О себе</a></li>
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+    <a href="https://wa.me/79658504215" target="_blank" class="btn btn-primary" style="padding:10px 20px;">Записаться</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-tag reveal">
+          <span class="dot"></span>
+          Принимаю по записи · Ижевск
+        </div>
+        <h1 class="hero-name reveal" style="transition-delay:.1s">
+          Екатерина
+          <span>Глозман</span>
+        </h1>
+        <p class="hero-title reveal" style="transition-delay:.2s">Мастер маникюра и педикюра · Ижевск</p>
+        <p class="hero-bio reveal" style="transition-delay:.3s">
+          Делаю красивые ногти с душой. Прошла годовое обучение у одного из лучших мастеров Ижевска — теперь каждая работа это забота о вас и внимание к деталям.
+        </p>
+        <div class="hero-actions reveal" style="transition-delay:.4s">
+          <a href="https://wa.me/79658504215" target="_blank" class="btn btn-primary">Записаться в WhatsApp</a>
+          <a href="#about" class="btn btn-ghost">О мастере</a>
+        </div>
+      </div>
+
+      <div class="reveal" style="transition-delay:.2s">
+        <div class="photo-card">
+          <img
+            src="https://s10.iimage.su/s/18/gmdiFvoxh9w1OIO6QIX6sUc8poXWB13RVRzfRBhtw.png"
+            alt="Екатерина Глозман — мастер маникюра"
+          >
+          <div class="floating-badge tr">
+            <span class="badge-icon">💅</span>
+            <div>
+              <div style="font-weight:700;font-size:14px;">Ногти под ключ</div>
+              <div style="font-size:11px;color:var(--muted);">с 0 до результата</div>
+            </div>
+          </div>
+          <div class="floating-badge bl">
+            <span class="badge-icon">✨</span>
+            <div style="font-size:13px;font-weight:600;">Ижевск · по записи</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-tag reveal">О мастере</div>
+    <h2 class="section-title reveal">Мастер с <em>историей</em></h2>
+
+    <div class="about-grid">
+      <div class="glass-card reveal">
+        <p class="bio-text">
+          Меня зовут Катя, я из Ижевска. Мама двух прекрасных детей — именно они стали моим главным вдохновением. В какой-то момент поняла, что хочу делать женщин красивее, и серьёзно взялась за дело.
+        </p>
+        <p class="bio-text">
+          Год училась у топового мастера Ижевска — работала над техникой, изучала уход, дизайн, материалы. Сейчас принимаю клиентов дома, в уютной обстановке, с полным вниманием к каждому.
+        </p>
+        <div class="highlights">
+          <div class="highlight-item">
+            <span class="hi-icon">🎓</span>
+            <div>
+              <div class="hi-text">Годовое обучение у топ-мастера</div>
+              <div class="hi-sub">Ижевск · профессиональная подготовка</div>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="hi-icon">🏡</span>
+            <div>
+              <div class="hi-text">Приём на дому</div>
+              <div class="hi-sub">Уютно, чисто, без очередей</div>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="hi-icon">👶</span>
+            <div>
+              <div class="hi-text">Мама двоих детей</div>
+              <div class="hi-sub">Понимаю ценность времени и заботы</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal" style="transition-delay:.15s">
+        <div class="glass-card">
+          <h3 style="font-size:19px;font-weight:800;margin-bottom:24px;">Мой путь</h3>
+          <ul class="timeline">
+            <li>
+              <div class="tl-dot"></div>
+              <div>
+                <div class="tl-year">СЕЙЧАС</div>
+                <div class="tl-text">Принимаю клиентов на дому в Ижевске — ногти под ключ по записи</div>
+              </div>
+            </li>
+            <li>
+              <div class="tl-dot"></div>
+              <div>
+                <div class="tl-year">1 ГОД</div>
+                <div class="tl-text">Обучение у ведущего мастера Ижевска — техника, дизайн, материаловедение, уход за кутикулой</div>
+              </div>
+            </li>
+            <li>
+              <div class="tl-dot"></div>
+              <div>
+                <div class="tl-year">НАЧАЛО</div>
+                <div class="tl-text">Решила превратить увлечение в профессию — первые клиенты, первые отзывы, первые восторженные реакции</div>
+              </div>
+            </li>
+            <li>
+              <div class="tl-dot"></div>
+              <div>
+                <div class="tl-year">ОСНОВА</div>
+                <div class="tl-text">Родилась и выросла в Ижевске — замужем, двое детей, люблю своё дело</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-tag reveal">Услуги</div>
+    <h2 class="section-title reveal">Всё включено —<br><em>ногти под ключ</em></h2>
+
+    <div class="bento">
+      <div class="bento-card wide reveal" style="background:linear-gradient(135deg,rgba(190,24,93,0.14),rgba(126,34,206,0.1));border-color:rgba(249,168,212,0.2);">
+        <div class="card-icon icon-rose">💅</div>
+        <div class="card-title" style="font-size:22px;">Маникюр / педикюр под ключ</div>
+        <div class="card-desc">Полный комплекс: от снятия старого покрытия до финального дизайна. Приходите — уходите с идеальными ногтями.</div>
+        <ul class="includes-list">
+          <li>Снятие покрытия</li>
+          <li>Обработка кутикулы и ногтевой пластины</li>
+          <li>Нанесение гель-лака</li>
+          <li>Дизайн и украшения по желанию</li>
+          <li>Финишная обработка и блеск</li>
+        </ul>
+        <span class="card-price">5 000 ₽</span>
+      </div>
+
+      <div class="bento-card reveal" style="transition-delay:.1s">
+        <div class="card-icon icon-purple">🔧</div>
+        <div class="card-title">Снятие покрытия</div>
+        <div class="card-desc">Аккуратное снятие без повреждений — входит в стоимость.</div>
+      </div>
+
+      <div class="bento-card reveal" style="transition-delay:.1s">
+        <div class="card-icon icon-rose">🎨</div>
+        <div class="card-title">Дизайн</div>
+        <div class="card-desc">Французский, градиент, рисунки, втирки — обсудим ваш образ заранее.</div>
+      </div>
+
+      <div class="bento-card reveal" style="transition-delay:.15s">
+        <div class="card-icon icon-teal">🌿</div>
+        <div class="card-title">Уход за кутикулой</div>
+        <div class="card-desc">Аппаратная или комбинированная обработка — ногти выглядят ухоженно.</div>
+      </div>
+
+      <div class="bento-card reveal" style="transition-delay:.2s">
+        <div class="card-icon icon-amber">✨</div>
+        <div class="card-title">Покрытие</div>
+        <div class="card-desc">Качественные материалы, стойкий результат. Выбор цвета из палитры.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <h2 class="cta-title">Хотите красивые ногти?</h2>
+      <p class="cta-sub">Запишитесь прямо сейчас — выберем удобное время и обсудим дизайн. Принимаю в Ижевске на дому.</p>
+      <a href="https://wa.me/79658504215" target="_blank" class="btn btn-primary" style="font-size:16px;padding:16px 36px;">Написать в WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact" style="padding-top:32px">
+  <div class="container">
+    <div class="section-tag reveal">Контакты</div>
+    <h2 class="section-title reveal">Запишитесь <em>ко мне</em></h2>
+
+    <div class="contact-grid">
+      <a href="https://wa.me/79658504215" target="_blank" class="contact-card reveal">
+        <div class="contact-icon">💬</div>
+        <div>
+          <div class="contact-label">WhatsApp</div>
+          <div class="contact-value">+7 (965) 850-42-15</div>
+        </div>
+      </a>
+
+      <a href="tel:+79658504215" class="contact-card reveal" style="transition-delay:.08s">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Телефон</div>
+          <div class="contact-value">+7 (965) 850-42-15</div>
+        </div>
+      </a>
+
+      <a href="https://instagram.com/katrin_glozman" target="_blank" class="contact-card reveal" style="transition-delay:.12s">
+        <div class="contact-icon">📸</div>
+        <div>
+          <div class="contact-label">Instagram</div>
+          <div class="contact-value">@katrin_glozman</div>
+        </div>
+      </a>
+
+      <a href="https://vk.com/id23308037" target="_blank" class="contact-card reveal" style="transition-delay:.16s">
+        <div class="contact-icon">🔵</div>
+        <div>
+          <div class="contact-label">ВКонтакте</div>
+          <div class="contact-value">Екатерина Глозман</div>
+        </div>
+      </a>
+    </div>
+
+    <div style="margin-top:20px;" class="reveal">
+      <div class="glass-card" style="text-align:center;padding:24px 36px;">
+        <div style="font-size:15px;color:var(--muted);">📍 Ижевск · приём на дому · по предварительной записи</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Екатерина Глозман · Мастер маникюра · Ижевск</p>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.boxShadow = scrollY > 20 ? '0 4px 40px rgba(0,0,0,0.5)' : 'none';
+  });
+</script>
+</body>
+</html>
